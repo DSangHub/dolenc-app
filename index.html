@@ -137,58 +137,18 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};</script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
-</head>
+<style>[hidden]{display:none!important}.gate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0}.gate-choice{display:block;text-decoration:none;color:inherit;padding:28px;min-height:180px}.gate-choice:hover,.gate-choice:focus-visible{border-color:#8a6a2f;outline:2px solid #8a6a2f}.gate-choice span{font-size:42px;color:#8a6a2f}.gate-choice h2{margin:8px 0}.gate-choice strong{display:block;margin-top:18px;color:#795b28}@media(max-width:600px){.gate-grid{grid-template-columns:1fr}.gate-choice{min-height:0;padding:20px}}</style></head>
 <body><div id="dolenc-language" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:#fffdf8;border-bottom:1px solid #e4d9c8;position:relative;z-index:40"><label for="dolenc-lang-select" style="font:600 13px system-ui,sans-serif">🌐 Language</label><select id="dolenc-lang-select" aria-label="Translate website language" style="max-width:220px;padding:7px;border:1px solid #c9bdab;border-radius:8px;background:white;color:#1c1916;font:14px system-ui,sans-serif"><option value="en">English (Default)</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="zh-CN">中文 (简体)</option><option value="zh-TW">中文 (繁體)</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="pa">ਪੰਜਾਬੀ</option><option value="id">Bahasa Indonesia</option><option value="ar">العربية</option><option value="ru">Русский</option><option value="vi">Tiếng Việt</option><option value="tl">Filipino</option><option value="th">ไทย</option><option value="tr">Türkçe</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="fa">فارسی</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="gu">ગુજરાતી</option><option value="mr">मराठी</option><option value="sw">Kiswahili</option><option value="he">עברית</option><option value="el">Ελληνικά</option><option value="ro">Română</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="cs">Čeština</option><option value="hu">Magyar</option><option value="ms">Bahasa Melayu</option><option value="ne">नेपाली</option><option value="so">Soomaali</option><option value="am">አማርኛ</option><option value="hy">Հայերեն</option></select><button type="button" id="dolenc-english" translate="no" style="padding:7px 12px;border:1px solid #8a6a2f;border-radius:8px;background:#fffdf8;color:#1c1916;font:600 13px system-ui,sans-serif;cursor:pointer">English</button><span id="dolenc-lang-status" style="font:12px system-ui,sans-serif;color:#5c564e"></span><div id="dolenc-google-translate" style="position:absolute;left:-9999px;top:0"></div></div>
   <header>
     <div class="brand">Dolenc<span>.</span>app</div><button class="btn gold" id="cartBar" type="button" onclick="showCart()">Cart (<span id="cartCount">0</span>) · <span id="cartTotal">$0.00</span></button>
-    <nav>
-      <a href="#hashtag">Hashtag page</a>
-      <a href="#ecards">E-cards</a>
-      <a class="hide" href="#fees">Fees</a>
-      <a class="hide" href="#partners">Partners</a>
-      <a class="directory-nav" href="#funeral-homes">Funeral homes</a>
-      <a href="/auth.html" style="font-weight:700;">Signup / Sign in</a>
-      <a class="btn" href="/auth.html?mode=signin">Create a hashtag</a>
-    </nav>
+    <nav><a href="/">Home / Choose path</a><a data-nav="need" href="/?path=need">I Need Help</a><a data-nav="help" href="/?path=help">I Want to Help</a><a data-nav="help" href="/?path=help#ecards">E-cards</a><a data-nav="partners" href="/?path=partners">Partners</a><a href="/auth.html">Signup / Sign in</a></nav>
   </header>
 
-  <div class="hero">
-    <div>
-      <h1>Sorry I cannot be there.<br>Sending my condolences.</h1>
-      <p class="lede">A quiet way to send thoughts, prayers, and a $15–$1,000 contribution after a death, accident, illness, or pet loss. Fees are added on top so the need listed is the amount received.</p>
-      <div class="pills">
-        <span class="pill">Private hashtag</span>
-        <span class="pill">Text or email invite</span>
-        <span class="pill">$15–$1,000 gifts</span>
-        <span class="pill">Fees added on top</span>
-      </div>
-      <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap;">
-        <a class="btn gold" href="#hashtag">See a hashtag page</a>
-        <a class="btn ghost" href="#ecards">E-cards</a>
-        <a class="btn ghost" href="#partners">Funeral homes & card makers</a>
-      </div>
-    </div>
-    <div class="phone">
-      <div class="tag">#dolenc-mara-rose</div>
-      <p style="margin-top:6px; color:var(--muted); font-size:14px;">Listed by a family member · Sacramento, CA</p>
-      <div class="msg">Hoping for strength to bear this loss. Cannot make the service. Sending love and a small gift toward meals this week.</div>
-      <div class="amt">
-        <button type="button">Words</button>
-        <button type="button">$15</button>
-        <button type="button" class="on">$50</button>
-        <button type="button">$100</button>
-        <button type="button">$1,000</button>
-      </div>
-      <div class="row" style="margin-top:12px;"><span>Gift to family</span><span>$50.00</span></div>
-      <div class="row"><span>Dolenc 2%</span><span>+ $1.00</span></div>
-      <div class="row"><span>Card fee est.</span><span>+ $1.78</span></div>
-      <div class="row total"><span>You pay</span><span>$52.78</span></div>
-      <p style="margin-top:10px; font-size:13px; color:var(--muted);">Family still receives the full $50. Fees are added, not taken from the gift.</p>
-    </div>
-  </div>
-
-  <section id="hashtag">
-    <h2>Hashtag page</h2>
+  <section id="welcomeGate" aria-labelledby="gateTitle"><h1 id="gateTitle">Helping hands when life hurts.</h1><p class="lede">Dolenc — Condolences Currency for life's emergencies.</p><div class="gate-grid"><a class="card gate-choice" href="/?path=need"><span aria-hidden="true">♡</span><h2>I Need Help</h2><p>Ask relatives and friends for support after an accident, illness, pet emergency or loss.</p><strong>Request help →</strong></a><a class="card gate-choice" href="/?path=help"><span aria-hidden="true">♥</span><h2>I Want to Help</h2><p>Send a heartfelt E-card, words of comfort or support someone in need.</p><strong>Offer support →</strong></a></div><p><a href="/?path=partners">Funeral homes &amp; business partners</a></p><p class="hint">Dolenc is not an emergency response service. For immediate danger, contact local emergency services.</p></section>
+<section id="needIntro" data-path="need" hidden><h1>I Need Help</h1><p class="lede">You can reach out to the people who care about you.</p><div class="grid"><div class="card"><h3>Accident or illness</h3><p>Request support for unexpected recovery expenses.</p></div><div class="card"><h3>Pet emergency</h3><p>Ask friends and family for help with unexpected veterinary expenses.</p></div><div class="card"><h3>Loss or fatal tragedy</h3><p>Gather condolences and request help with funeral-related expenses.</p></div></div><p><a class="btn gold" href="/create-event.html">Create a private hashtag</a> <a class="btn ghost" href="/account.html">My Dolenc Account</a></p><p>Share your hashtag privately with relatives and friends. Financial assistance requires provider verification and approval. Live contributions are not yet available.</p></section>
+<section id="helpIntro" data-path="help" hidden><h1>I Want to Help</h1><p class="lede">Cannot be there in person? Send words of comfort, a personalized E-card or offer financial support when available.</p><p><a class="btn gold" href="/send-condolences.html">Find a private hashtag</a> <a class="btn ghost" href="/?path=help#ecards">Send an E-card</a></p><p class="hint">E-card checkout is currently in sandbox mode. No real money is collected.</p></section>
+  <section id="hashtag" data-path="help" hidden>
+    <h2>Example hashtag page</h2><p class="warn">Illustration only — sample amounts, not an active fundraiser.</p>
     <p class="lede" style="margin:0;">Gifts from $15 to $1,000. The family names what they need. Fees are added on top so the listed need is what actually arrives.</p>
     <div class="hash-wrap" style="margin-top:18px;">
       <div class="phone">
@@ -220,12 +180,12 @@
         <div class="row"><span>Dolenc 2%</span><span id="giftDolenc">+$1.00</span></div>
         <div class="row"><span>Stripe est. 2.9% + $0.30</span><span id="giftStripe">+$1.78</span></div>
         <div class="row total"><span>Total you pay</span><span id="giftPay">$52.78</span></div>
-        <button class="btn gold" type="button" style="margin-top:14px; width:100%;">Send condolences</button>
+        <button class="btn gold" type="button" style="margin-top:14px; width:100%;" onclick="location.href='/send-condolences.html'">Find a real hashtag</button>
       </div>
 
       <div>
         <div class="card">
-          <h3>Set the need</h3>
+          <h3>Example funding goal</h3>
           <p>Family enters the amount that should land in their account. Dolenc adds 2% plus the card fee so the page can show the real total to raise.</p>
           <label class="hint" for="familyNeed">Amount the family should receive</label>
           <input class="money" id="familyNeed" type="number" min="15" max="50000" step="5" value="400" style="margin-top:6px;" />
@@ -244,7 +204,7 @@
   </section>
 
 
-  <section id="ecards">
+  <section id="ecards" data-path="help" hidden>
     <h2>Dolenc E-cards</h2>
     <p class="lede" style="margin:0;">Select Open / Write Card, enter your message, Save & Close, preview, then add to cart. 2&Prime; &times; 3&Prime; on mobile, 3&Prime; &times; 5&Prime; on desktop.</p>
     <div class="ecards">
@@ -286,7 +246,7 @@
     <p class="hint" style="text-align:center; margin-top:16px;">Premium uses a Roman Gothic (Cinzel) face. Both cards stay private to the hashtag page you send them on.</p>
   <dialog id="ecardPreview" style="max-width:min(90vw,420px);border:1px solid #a68a52;border-radius:12px;padding:24px"><h3 id="ecardPreviewTitle"></h3><p id="ecardPreviewMessage" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><form method="dialog"><button class="btn" type="submit">Close Preview</button></form></dialog></section>
 
-  <section id="how">
+  <section id="how" data-path="need" hidden>
     <h2>How Dolenc works</h2>
     <p class="lede" style="margin:0;">The family stays in control. Friends do not need an account to read the page. They use the hashtag you send them.</p>
     <ol class="steps">
@@ -312,7 +272,7 @@
     </div>
   </section>
 
-  <section id="trust">
+  <section id="trust" data-path="need help" hidden>
     <h2>Steps against fake claims</h2>
     <div class="grid">
       <div class="card">
@@ -331,7 +291,7 @@
     <p class="warn">Dolenc is not a charity, insurer, or funeral director. It is a messaging and payment rail. Families remain responsible for how gifts are used.</p>
   </section>
 
-  <section id="fees">
+  <section id="fees" data-path="need help partners" hidden>
     <h2>Simple fees</h2>
     <table>
       <thead>
@@ -346,7 +306,7 @@
     <p class="warn">Card network / Stripe processing (est. 2.9% + $0.30) is added on the same line as Dolenc 2%, so “total needed” and “you pay” already include both. Geo flyers are priced by zip radius and duration.</p>
   </section>
 
-  <section id="partners">
+  <section id="partners" data-path="partners" hidden>
     <h2>For funeral homes and card makers</h2>
     <p class="lede" style="margin:0;">Be findable when a family in your zip is already gathering condolences. No annual contract required for the waitlist.</p>
     <div class="grid">
@@ -365,7 +325,7 @@
     </div>
   </section>
 
-  <section id="funeral-homes"><h2>Funeral Home Registration</h2><p class="lede">Register your funeral home with Dolenc. Business information and licensing will be reviewed before a listing is published.</p><div class="card" style="margin-top:18px"><h3>Register your funeral home</h3><p>Provide the funeral home's name, address, phone number, license number, and contact name.</p><a class="btn gold" href="/funeral-home-register.html">Register Funeral Home</a></div></section>
+  <section id="funeral-homes" data-path="partners" hidden><h2>Funeral Home Registration</h2><p class="lede">Register your funeral home with Dolenc. Business information and licensing will be reviewed before a listing is published.</p><div class="card" style="margin-top:18px"><h3>Register your funeral home</h3><p>Provide the funeral home's name, address, phone number, license number, and contact name.</p><a class="btn gold" href="/funeral-home-register.html">Register Funeral Home</a></div></section>
 
   
 
@@ -457,5 +417,5 @@ function previewCard(id,msg){const value=document.getElementById(msg).value.trim
     }
 
   </script>
-<script>window.dolencGoogleTranslateInit=function(){if(window.google&&google.translate&&google.translate.TranslateElement){new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'dolenc-google-translate');window.dolencTranslateReady=true;}};(function(){var picker=document.getElementById('dolenc-lang-select'),status=document.getElementById('dolenc-lang-status');if(!picker)return;var supported=Array.from(picker.options).map(function(o){return o.value});var stored=localStorage.getItem('dolenc_language');if(stored&&supported.includes(stored))picker.value=stored;function apply(lang){if(lang==='en'){document.cookie='googtrans=;Max-Age=0;path=/;SameSite=Lax';document.cookie='googtrans=;Max-Age=0;path=/;domain='+location.hostname+';SameSite=Lax';window.location.reload();return;}document.cookie='googtrans=/en/'+lang+';path=/;SameSite=Lax';document.cookie='googtrans=/en/'+lang+';path=/;domain='+location.hostname+';SameSite=Lax';var n=0;var poll=setInterval(function(){var combo=document.querySelector('select.goog-te-combo');if(combo){clearInterval(poll);combo.value=lang;combo.dispatchEvent(new Event('change',{bubbles:true}));status.textContent='';}else if(++n>30){clearInterval(poll);status.textContent='Translation unavailable. Try your browser Translate option.';}},200);}document.getElementById('dolenc-english').addEventListener('click',function(){localStorage.setItem('dolenc_language','en');picker.value='en';apply('en')});picker.addEventListener('change',function(){localStorage.setItem('dolenc_language',picker.value);apply(picker.value)});if(picker.value!=='en')apply(picker.value);})();</script><script src="https://translate.google.com/translate_a/element.js?cb=dolencGoogleTranslateInit" async></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>const sb=window.supabase.createClient('https://atxozpzesilcjwwglyvj.supabase.co','sb_publishable_QKzH7SMRP6E0H3tAZ-JeDA_TGy1mBT1');async function buyCards(){const status=document.getElementById('ecardStatus'),button=document.getElementById('ecardCheckout');if(!cart.length||!document.getElementById('ecardAck').checked||!document.getElementById('ecardName').value.trim()||!document.getElementById('ecardEmail').reportValidity()||!document.getElementById('ecardEmail').value){status.textContent='Add cards, recipient details and acknowledgment.';return;}button.disabled=true;try{const {data}=await sb.auth.getSession();if(!data.session){status.textContent='Please sign in first in another tab, then return here.';return;}const r=await fetch('/api/ecard-checkout',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},body:JSON.stringify({items:cart.map(x=>({design:x.price===2.99?'simple':'premium',msg:x.msg})),recipientName:document.getElementById('ecardName').value,recipientEmail:document.getElementById('ecardEmail').value,ack:true})});const j=await r.json();if(!r.ok||!j.url?.startsWith('https://checkout.stripe.com/'))throw Error(j.error||'Checkout unavailable');location.assign(j.url);}catch(e){status.textContent=e.message}finally{button.disabled=false}}</script></body>
+<script>window.dolencGoogleTranslateInit=function(){if(window.google&&google.translate&&google.translate.TranslateElement){new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'dolenc-google-translate');window.dolencTranslateReady=true;}};(function(){var picker=document.getElementById('dolenc-lang-select'),status=document.getElementById('dolenc-lang-status');if(!picker)return;var supported=Array.from(picker.options).map(function(o){return o.value});var stored=localStorage.getItem('dolenc_language');if(stored&&supported.includes(stored))picker.value=stored;function apply(lang){if(lang==='en'){document.cookie='googtrans=;Max-Age=0;path=/;SameSite=Lax';document.cookie='googtrans=;Max-Age=0;path=/;domain='+location.hostname+';SameSite=Lax';window.location.reload();return;}document.cookie='googtrans=/en/'+lang+';path=/;SameSite=Lax';document.cookie='googtrans=/en/'+lang+';path=/;domain='+location.hostname+';SameSite=Lax';var n=0;var poll=setInterval(function(){var combo=document.querySelector('select.goog-te-combo');if(combo){clearInterval(poll);combo.value=lang;combo.dispatchEvent(new Event('change',{bubbles:true}));status.textContent='';}else if(++n>30){clearInterval(poll);status.textContent='Translation unavailable. Try your browser Translate option.';}},200);}document.getElementById('dolenc-english').addEventListener('click',function(){localStorage.setItem('dolenc_language','en');picker.value='en';apply('en')});picker.addEventListener('change',function(){localStorage.setItem('dolenc_language',picker.value);apply(picker.value)});if(picker.value!=='en')apply(picker.value);})();</script><script src="https://translate.google.com/translate_a/element.js?cb=dolencGoogleTranslateInit" async></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>const sb=window.supabase.createClient('https://atxozpzesilcjwwglyvj.supabase.co','sb_publishable_QKzH7SMRP6E0H3tAZ-JeDA_TGy1mBT1');async function buyCards(){const status=document.getElementById('ecardStatus'),button=document.getElementById('ecardCheckout');if(!cart.length||!document.getElementById('ecardAck').checked||!document.getElementById('ecardName').value.trim()||!document.getElementById('ecardEmail').reportValidity()||!document.getElementById('ecardEmail').value){status.textContent='Add cards, recipient details and acknowledgment.';return;}button.disabled=true;try{const {data}=await sb.auth.getSession();if(!data.session){status.textContent='Please sign in first in another tab, then return here.';return;}const r=await fetch('/api/ecard-checkout',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},body:JSON.stringify({items:cart.map(x=>({design:x.price===2.99?'simple':'premium',msg:x.msg})),recipientName:document.getElementById('ecardName').value,recipientEmail:document.getElementById('ecardEmail').value,ack:true})});const j=await r.json();if(!r.ok||!j.url?.startsWith('https://checkout.stripe.com/'))throw Error(j.error||'Checkout unavailable');location.assign(j.url);}catch(e){status.textContent=e.message}finally{button.disabled=false}}</script><script>(()=>{const q=new URLSearchParams(location.search);let path=q.get('path');if(!path&&['#ecards','#hashtag'].includes(location.hash))path='help';if(!path&&['#partners','#funeral-homes'].includes(location.hash))path='partners';if(!['need','help','partners'].includes(path))path='';document.getElementById('welcomeGate').hidden=!!path;document.querySelectorAll('[data-path]').forEach(el=>el.hidden=!el.dataset.path.split(' ').includes(path));document.getElementById('cartBar').hidden=path!=='help';if(location.hash&&path){const el=document.getElementById(location.hash.slice(1));if(el&&!el.hidden)requestAnimationFrame(()=>el.scrollIntoView());}})();</script></body>
 </html>
