@@ -3,4 +3,6 @@ function env(){const mode=process.env.STRIPE_MODE||'test';if(mode!=='test')throw
 async function user(req,db){const token=(req.headers.authorization||'').replace(/^Bearer\s+/i,'');if(!token)throw Error('Sign in required');const {data,error}=await db.auth.getUser(token);if(error||!data.user)throw Error('Invalid session');return data.user}
 function respond(res,status,data){res.status(status).json(data)}
 function fail(res,e){respond(res,/session|Sign in/.test(e.message)?401:400,{error:e.message||'Request failed'})}
-module.exports={env,user,respond,fail};
+// Read-only live connection; never used by sandbox checkout or webhook.
+function liveStripe(){const key=process.env.STRIPE_LIVE_SECRET_KEY;if(!key||!key.startsWith('sk_live_'))throw Error('Live Stripe secret key missing or invalid prefix');return new Stripe(key);}
+module.exports={env,user,respond,fail,liveStripe};
