@@ -1,0 +1,18 @@
+
+.funeral-feed{margin:32px auto;max-width:960px;padding:24px;border:1px solid #dccfbb;border-radius:18px;background:#fffdf8;color:#29231d}
+.funeral-feed h2{font:clamp(26px,4vw,38px) Georgia,serif;margin:0 0 12px}
+.funeral-feed p{line-height:1.6}.funeral-feed .funeral-controls{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:18px 0}
+.funeral-feed form{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin:0}.funeral-feed label{font-size:14px;display:grid;gap:4px}
+.funeral-feed input{box-sizing:border-box;max-width:134px;padding:10px;border:1px solid #b8ab98;border-radius:8px;font:inherit;color:#29231d;background:white}
+.funeral-feed button,.funeral-link{background:#684e27;color:#fff;border:1px solid #684e27;border-radius:8px;padding:11px 14px;font:600 15px system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-block;max-width:100%}
+.funeral-feed button:disabled{opacity:.55;cursor:not-allowed}.funeral-feed [hidden]{display:none!important}
+.funeral-viewport{overflow:auto;max-height:460px;overscroll-behavior:contain;scroll-snap-type:y proximity}
+.funeral-card{box-sizing:border-box;color:#342d24;background:linear-gradient(145deg,#fffdfa,#f5efe4);padding:30px 24px;margin:0 0 12px;border:1px solid #cdbfa7;border-radius:4px;text-align:center;font:18px/1.6 Georgia,serif;overflow-wrap:anywhere;scroll-snap-align:start}
+.funeral-card.embossed{background:linear-gradient(135deg,#fffef8,#f1e5ce);border:7px double #a78649;box-shadow:inset 0 0 0 2px #fffcf3,inset 0 0 20px #b5a17a36}
+.funeral-card .ornament{font:32px Georgia,serif;color:#846636;margin:0}
+.funeral-card.embossed .ornament,.funeral-card.embossed h3{color:#76561e;text-shadow:0 1px 0 #fff,0 -1px 0 #dfc591}
+.funeral-card h3{font:clamp(25px,5vw,38px)/1.2 Georgia,serif;margin:8px 0}
+.funeral-card .heading{font:11px/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:2px;color:#665c4f;margin:4px 0}
+.funeral-card p{white-space:pre-wrap;margin:12px 0}.funeral-card .detail{font:15px/1.55 system-ui,sans-serif}.funeral-card .distance{font:12px system-ui,sans-serif;color:#675c4e}
+@media(max-width:560px){.funeral-feed{padding:16px;margin:20px 0}.funeral-card{padding:24px 13px}.funeral-viewport{max-height:520px}}
+@media(prefers-reduced-motion:reduce){.funeral-viewport{scroll-behavior:auto!important}}
