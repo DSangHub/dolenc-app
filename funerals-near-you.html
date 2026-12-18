@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>View Funerals Near You — Dolenc</title>
+<meta name="description" content="View public funeral announcements within 50 miles of your location or US ZIP code. No sign-in required.">
+<link rel="stylesheet" href="/assets/funeral-feed.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f1e8;color:#29231d;font:16px/1.55 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px max(18px, calc((100vw - 960px)/2));background:#fffdf8;border-bottom:1px solid #ded1bd;gap:16px}
+header span{font:600 27px Georgia,serif;letter-spacing:.02em}header a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid #684e27;color:#684e27;font-weight:600;border-radius:8px;padding:10px 17px;background:#fffdf8;white-space:nowrap}
+header a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #aa874c;outline-offset:3px}main{max-width:960px;padding:24px 18px 48px;margin:0 auto}
+.funeral-feed{margin:0;max-width:none}.funeral-feed h1{font:clamp(32px,6vw,47px)/1.1 Georgia,serif;margin:0 0 14px;color:#342d24}
+.funeral-feed .funeral-controls{margin-top:24px}.funeral-viewport{max-height:min(68vh,640px)}
+@media(max-width:560px){header{padding:13px 16px}main{padding:16px 12px 35px}.funeral-feed{margin:0}.funeral-viewport{max-height:64vh}}
+</style>
+</head><body><header><span>Dolenc</span><a href="/" aria-label="Return to Dolenc home">← Home</a></header><main><section id="funeral-feed" class="funeral-feed" data-funeral-feed><h1>View funerals near you</h1><p>Find public funeral services within 50 miles. Location is used only to find nearby announcements. Confirm service details with the venue.</p><div class="funeral-controls"><button type="button" data-geo>Use my location</button><form data-zip-form><label>US ZIP code<input data-zip required pattern="[0-9]{5}" maxlength="5" inputmode="numeric" autocomplete="postal-code" placeholder="ZIP code"></label><button type="submit">Find nearby</button></form><button type="button" data-pause hidden>Pause scrolling</button></div><p data-status role="status">Choose your location or enter a ZIP code.</p><div class="funeral-viewport" data-viewport tabindex="0" aria-label="Local funeral announcements"></div></section></main><script src="/assets/funeral-feed.js"></script></body></html>
