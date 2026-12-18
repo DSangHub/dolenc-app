@@ -1,1 +1,177 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>Private Friends & Family — Dolenc</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>body{background:#f6f1e8;color:#211e19;font:16px system-ui;max-width:620px;margin:auto;padding:24px}label{display:block;margin:14px 0}input,textarea,select{display:block;width:100%;box-sizing:border-box;padding:12px;font:inherit}button{padding:12px;background:#795b28;color:white;border:0;border-radius:8px;font:inherit;cursor:pointer;max-width:100%}button:disabled{opacity:.6}fieldset{border:1px solid #c9bdab;border-radius:12px;padding:12px 16px;margin:18px 0;background:#fffdf8;min-width:0}legend{font-weight:700}label.share-choice{display:flex;align-items:flex-start;gap:10px;cursor:pointer}label.share-choice input{width:auto;flex:none;margin-top:4px}label.share-choice small{display:block;color:#625c54;margin-top:4px}#result:not(:empty){margin:18px 0;padding:18px;border:1px solid #c9bdab;background:#fffdf8;border-radius:12px}#result textarea{font-size:16px;resize:vertical}#result button{margin:8px 6px 0 0}p{overflow-wrap:anywhere;white-space:pre-wrap}[hidden]{display:none!important}</style></head><body><a href="/?path=need">← Dolenc</a><h1 id="pageTitle">Private Friends &amp; Family Assistance</h1><p id="intro">Request help with a funeral, vet visit, illness or accident. No provider or invoice verification required to create a request. Choose a private hashtag for text messages or restrict access to an email list. Helpers must sign in with a verified email account and use the private access code. Live contributions remain disabled.</p><a href="/auth.html?mode=signin" target="_blank" rel="noopener noreferrer">Sign in / create account</a><p>Use your verified email address. Sign in in the new tab, then return here.</p><p id="status" role="status">Loading secure form…</p><form id="f" method="post" onsubmit="return false"><label>Emergency type<select name="category"><option value="pet">Pet visit or surgery</option><option value="illness">Illness</option><option value="accident">Accident</option><option value="funeral">Loss of Life — Funeral Assistance</option></select></label><p id="categoryNote" hidden>No funeral home verification or invoice is required, even if you have already paid the funeral expenses. Share the private invitation with trusted friends and relatives.</p><label>Request title<input name="title" required maxlength="120" placeholder="Enter a title for your request"></label><label>What happened?<textarea name="description" required maxlength="2000"></textarea></label><label>Amount needed ($)<input name="goal" type="number" min="15" max="50000" step=".01" required></label><fieldset><legend>How would you like to invite helpers?</legend><label class="share-choice"><input type="radio" name="access_mode" value="hashtag"><span><strong>Create a hashtag for text messages</strong><small>No email list. Copy and paste a private invitation into a text message. Anyone with the access code and a verified account can open it, so share only with people you trust.</small></span></label><label class="share-choice"><input type="radio" name="access_mode" value="email" checked><span><strong>Restrict access to an email list</strong><small>Only the listed, verified email addresses can open your invitation.</small></span></label></fieldset><label id="emailList">Friends and relatives — 1 to 50 email addresses, separated by commas or new lines<textarea name="emails" required></textarea></label><button type="submit" disabled id="createRequest">Create private request</button></form><form id="joinForm" method="post" hidden onsubmit="return false"><label>Private hashtag<input id="inviteTag" name="tag" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="#dolenc-…"></label><label>Private access code<input id="inviteCode" name="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required></label><button type="submit" id="joinRequest" disabled>Open private invitation</button><p>Both the hashtag and access code must come from the family. Sign in with a verified email address. For email-restricted requests, your address must also be on their list.</p></form><button id="retryView" type="button" hidden>Retry opening invitation after signing in</button><section id="result"></section><section id="connectPanel"><h2>Recipient payment setup (sandbox)</h2><p>After creating a request, complete recipient identity verification and payout eligibility checks in Stripe sandbox using test information. Live contributions remain disabled.</p><button id="connectStart" type="button">Set up Stripe Connect</button> <button id="connectCheck" type="button">Check payout eligibility</button><p id="connectStatus" role="status"></p></section><script>if(location.search&&new URLSearchParams(location.search).has('emails'))history.replaceState(null,'',location.pathname+location.hash);const sb=supabase.createClient('https://atxozpzesilcjwwglyvj.supabase.co','sb_publishable_QKzH7SMRP6E0H3tAZ-JeDA_TGy1mBT1');const f=document.getElementById('f'),st=document.getElementById('status'),out=document.getElementById('result');const params=new URLSearchParams(location.search),category=f.elements.category,note=document.getElementById('categoryNote'),pageTitle=document.getElementById('pageTitle'),intro=document.getElementById('intro'),joinForm=document.getElementById('joinForm'),retryView=document.getElementById('retryView');if(['pet','illness','accident','funeral'].includes(params.get('category')))category.value=params.get('category');function showCategory(){const funeral=category.value==='funeral';pageTitle.textContent=funeral?'Loss of Life — Funeral Assistance':'Private Friends & Family Assistance';note.hidden=!funeral;}category.addEventListener('change',showCategory);showCategory();const emailList=document.getElementById('emailList'),emailsInput=f.elements.emails;function updateInviteMode(){const useEmail=f.elements.access_mode.value==='email';emailList.hidden=!useEmail;emailsInput.disabled=!useEmail;emailsInput.required=useEmail;}for(const radio of f.querySelectorAll('input[name="access_mode"]'))radio.addEventListener('change',updateInviteMode);updateInviteMode();joinForm.onsubmit=e=>{e.preventDefault();const tag=document.getElementById('inviteTag').value.trim().toLowerCase().replace(/^#?dolenc-/,'');const code=document.getElementById('inviteCode').value.trim().toLowerCase();if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(tag)||!/^[0-9a-f]{32}$/.test(code)){st.textContent='Enter the full private hashtag and access code shared by the family.';return;}location.assign('/family-help.html#'+tag+'.'+code);};retryView.onclick=()=>{out.replaceChildren();view()};async function call(body){const {data}=await sb.auth.getSession();if(!data.session)throw Error('Sign in first, then return here.');const r=await fetch('/api/family-request',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw Error(j.error);return j}f.onsubmit=async e=>{e.preventDefault();const btn=f.querySelector('button');btn.disabled=true;try{const x=Object.fromEntries(new FormData(f));const j=await call({...x,goal_cents:Math.round(Number(x.goal)*100),emails:x.access_mode==='email'?(x.emails||'').split(/[,\n]+/).filter(v=>v.trim()):[]});const tag='#dolenc-'+j.id,url=location.origin+'/family-help.html#'+j.id+'.'+j.code;out.replaceChildren();const title=document.createElement('h2');title.textContent='Your private invitation';const p=document.createElement('p');p.textContent='Hashtag: '+tag+'\nAccess code: '+j.code;const note=document.createElement('p');note.textContent=x.access_mode==='hashtag'?'No email list: anyone with this invitation and a verified Dolenc account can open it. Do not post publicly.':'Only your listed email addresses can use this invitation.';const field=document.createElement('textarea');field.readOnly=true;field.value='Please visit my private Friends & Family request on Dolenc.\n\n'+url+'\n\nHashtag: '+tag+'\nAccess code: '+j.code+'\nSign in with your verified email address to open it. Please keep this invitation private.';field.setAttribute('aria-label','Ready-to-copy text message');field.rows=9;const b=document.createElement('button');b.textContent='Copy text message';b.type='button';const linkBtn=document.createElement('button');linkBtn.textContent='Copy private link';linkBtn.type='button';const linkField=document.createElement('textarea');linkField.readOnly=true;linkField.value=url;linkField.setAttribute('aria-label','Private invitation link');linkField.rows=3;const feedback=document.createElement('p');feedback.setAttribute('role','status');async function copyField(input){let copied=false;try{await navigator.clipboard.writeText(input.value);copied=true}catch{input.focus();input.select();input.setSelectionRange(0,input.value.length);try{copied=document.execCommand('copy')}catch{}}feedback.textContent=copied?'Copied. Open your text messages and paste.':'Text selected. Touch and hold to copy, or press Ctrl+C (Command+C on Mac).';}b.onclick=()=>copyField(field);linkBtn.onclick=()=>copyField(linkField);const save=document.createElement('p');save.textContent='Save this invitation now. The private access code is shown only at creation.';out.append(title,p,note,field,b,linkField,linkBtn,feedback,save);f.hidden=true;st.textContent='Request created. Copy your invitation and send it privately.'}catch(e){st.textContent=e.message}finally{btn.disabled=false}};async function view(){f.hidden=true;retryView.hidden=true;st.textContent='Opening private invitation…';try{const [id,code]=location.hash.slice(1).split('.');const j=await call({action:'view',id,code});st.textContent='';if(j.category==='funeral')pageTitle.textContent='Loss of Life — Funeral Assistance';out.textContent=j.title+'\n'+j.description+'\nRequested: $'+(j.goal_cents/100).toFixed(2)+'\nATTENTION PAYPR — Pay at your own risk. Verify before sending money. Sandbox contributions only.';const amount=document.createElement('input');amount.type='number';amount.min=15;amount.max=1000;amount.step='.01';amount.value=50;amount.setAttribute('aria-label','Contribution dollars');const label=document.createElement('label');const ack=document.createElement('input');ack.type='checkbox';ack.style.width='auto';label.append(ack,' I acknowledge PAYPR');const quote=document.createElement('p');function update(){const c=Math.round(Number(amount.value)*100);quote.textContent='Estimated total with fees: $'+(Math.ceil((c+Math.round(c*.02)+30)/.971)/100).toFixed(2)}amount.oninput=update;update();const btn=document.createElement('button');btn.textContent='Test contribution checkout';btn.onclick=async()=>{if(!ack.checked||!amount.checkValidity())return;btn.disabled=true;try{const {data}=await sb.auth.getSession();const r=await fetch('/api/family-checkout',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},body:JSON.stringify({id,code,cents:Math.round(Number(amount.value)*100),ack:true})});const j=await r.json();if(!r.ok||!j.url?.startsWith('https://checkout.stripe.com/'))throw Error(j.error||'Checkout unavailable');location.assign(j.url)}catch(e){st.textContent=e.message;btn.disabled=false}};out.append(amount,quote,label,btn);}catch(e){st.textContent=e.message;retryView.hidden=false}}async function connect(method){const el=document.getElementById('connectStatus');el.textContent='Checking…';try{const {data}=await sb.auth.getSession();if(!data.session)throw Error('Sign in first');const r=await fetch('/api/family-connect',{method,headers:{Authorization:'Bearer '+data.session.access_token}});const j=await r.json();if(!r.ok)throw Error(j.error);if(j.url){if(!j.url.startsWith('https://connect.stripe.com/'))throw Error('Unexpected onboarding URL');location.assign(j.url);return;}el.textContent=j.eligible?'Sandbox payout eligibility confirmed. Live payments disabled.':j.connected?'Stripe onboarding or verification incomplete.':'Stripe account not connected.';}catch(e){el.textContent=e.message}}document.getElementById('connectStart').onclick=()=>connect('POST');document.getElementById('connectCheck').onclick=()=>connect('GET');document.getElementById('createRequest').disabled=false;st.textContent='';if(location.hash||params.get('join')==='1'){document.getElementById('connectPanel').hidden=true;f.hidden=true;pageTitle.textContent='Open a Private Invitation';intro.textContent='Sign in with your verified email address. If the family restricted access to an email list, use the address they invited. Private requests are not publicly searchable. Live contributions are disabled.';if(location.hash)view();else{joinForm.hidden=false;document.getElementById('joinRequest').disabled=false;}}else if(params.has('connect'))connect('GET');</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Private Friends &amp; Family — Dolenc</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:light;--ink:#211e19;--muted:#625c54;--gold:#795b28;--line:#c9bdab;--paper:#fffdf8}
+*{box-sizing:border-box}body{margin:0;background:#f6f1e8;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:700px;margin:auto;padding:24px}h1{font:clamp(30px,7vw,44px)/1.12 Georgia,serif;margin:24px 0 12px}h2{font:26px Georgia,serif;margin:0 0 14px}h3{margin:0 0 10px}p{overflow-wrap:anywhere}a{color:var(--gold);font-weight:650}nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}form,.panel{margin:18px 0;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:14px;min-width:0}.field{display:block;margin:14px 0;font-weight:650}.field input,.field textarea,.field select,textarea.copy{display:block;width:100%;padding:12px;margin-top:6px;background:white;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--ink)}textarea{resize:vertical;min-height:84px}textarea.copy{font-size:16px}fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:18px 0;min-width:0}legend{font-weight:700}label.choice{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0;cursor:pointer}label.choice:has(input:checked){border-color:var(--gold);background:#f8f2e6}label.choice input{width:auto;flex:none;margin-top:5px;accent-color:var(--gold)}small,.muted{color:var(--muted)}small{display:block;margin-top:4px}button,.btn{display:inline-block;padding:12px 16px;background:var(--gold);color:white;border:0;border-radius:8px;font:inherit;font-weight:650;cursor:pointer;text-decoration:none;text-align:center;max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#eee5d6;color:var(--ink)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.notice{padding:12px;background:#f4eee2;border-left:3px solid var(--gold);border-radius:4px}.preserve{white-space:pre-wrap}.error{color:#9c2929}.success{color:#17613d}[hidden]{display:none!important}#status:empty,#feedback:empty{display:none}.managed{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}@media(max-width:520px){main{padding:16px}form,.panel{padding:16px}.actions>*{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/?path=need">← Dolenc</a><a href="/family-help.html?manage=1">Manage my requests</a></nav>
+<h1 id="pageTitle">Private Friends &amp; Family Assistance</h1>
+<p id="intro">Choose Venmo Groups for agreed shared expenses or GoFundMe for voluntary financial assistance. Dolenc shares your request privately but does not collect or transfer the money.</p>
+<p><a href="/auth.html?mode=signin" target="_blank" rel="noopener noreferrer">Sign in / create account</a> — sign in with your verified email in the new tab, then return here.</p>
+<p id="status" role="status" aria-live="polite">Loading secure form…</p>
+<form id="f" method="post" onsubmit="return false">
+<label class="field">Emergency type
+<select name="category"><option value="pet">Pet visit or surgery</option><option value="illness">Illness</option><option value="accident">Accident</option><option value="funeral">Loss of Life — Funeral Assistance</option></select></label>
+<p id="categoryNote" class="muted" hidden>No funeral home or invoice verification is required to create this private Dolenc request. Use accurate information and share only with trusted people.</p>
+<fieldset>
+<legend>How would you like to receive help?</legend>
+<label class="choice"><input type="radio" name="support_method" value="venmo" required><span><strong>Share Family Expenses — Venmo Groups</strong><small>For actual shared costs that friends or relatives have agreed to split. Create and manage the group in Venmo; up to 30 total members.</small></span></label>
+<label class="choice"><input type="radio" name="support_method" value="gofundme" required><span><strong>Request Financial Assistance — GoFundMe</strong><small>For voluntary contributions toward eligible funeral, pet, medical or other emergency fundraisers.</small></span></label>
+<div id="venmoFields" hidden>
+<p>Open the Venmo app, go to Me → Groups, create your group and invite members. Add actual expenses and agree on each member's share.</p>
+<a href="https://help.venmo.com/cs/articles/setting-up-a-group-vhel106" target="_blank" rel="noopener noreferrer">Venmo Groups setup instructions</a>
+<label class="field">Venmo group name<input name="venmo_group_name" maxlength="80" minlength="3" placeholder="Family expense group" disabled></label>
+<label class="choice"><input type="checkbox" name="shared_expenses_confirmed" disabled><span>These are actual shared expenses agreed upon by the participants, not a donation campaign.</span></label>
+</div>
+<div id="fundraiserFields" hidden>
+<p>Create your own fundraiser on GoFundMe or use an existing one. Copy its share link and paste it below.</p>
+<a class="btn secondary" href="https://www.gofundme.com/start" target="_blank" rel="noopener noreferrer">Start a GoFundMe fundraiser</a>
+<label class="field">GoFundMe fundraiser link<input name="fundraiser_url" type="url" maxlength="2048" placeholder="https://www.gofundme.com/f/..." disabled></label>
+<small>Only GoFundMe fundraiser or official short links are accepted. GoFundMe's own visibility settings apply; a private Dolenc invitation does not make an external fundraiser private.</small>
+</div>
+</fieldset>
+<label class="field">Request title<input name="title" maxlength="120" required placeholder="Enter a title for your request"></label>
+<label class="field">What happened?<textarea name="description" maxlength="2000" required></textarea></label>
+<label class="field"><span id="goalLabel">Amount needed ($)</span><input name="goal" type="number" min="15" max="50000" step=".01" required placeholder="500.00"></label>
+<fieldset>
+<legend>How would you like to invite helpers?</legend>
+<label class="choice"><input type="radio" name="access_mode" value="hashtag"><span><strong>Create a hashtag for text messages</strong><small>No email list. Anyone with the private invitation code and a verified Dolenc account can open it.</small></span></label>
+<label class="choice"><input type="radio" name="access_mode" value="email" checked><span><strong>Restrict access to an email list</strong><small>Only the listed, verified accounts can open your invitation.</small></span></label>
+</fieldset>
+<label id="emailList" class="field">Friends and relatives — 1 to 50 email addresses<textarea name="emails" required placeholder="Separate addresses by commas or new lines"></textarea></label>
+<button type="submit" id="createRequest" disabled>Create private request</button>
+</form>
+<form id="joinForm" method="post" hidden onsubmit="return false">
+<label class="field">Private hashtag<input id="inviteTag" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="#dolenc-…"></label>
+<label class="field">Private access code<input id="inviteCode" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+<button type="submit" id="joinRequest" disabled>Open private invitation</button>
+<p class="muted">Sign in with a verified account. For email-restricted requests, your address must be on the family's list.</p>
+</form>
+<button type="button" id="retryView" hidden>Retry opening invitation</button>
+<section id="result" aria-live="polite" hidden class="panel"></section>
+<section id="managePanel" hidden class="panel">
+<h2>My private requests</h2>
+<p>Update the external support option on a request you own. Existing invite links remain valid. The original access code cannot be recovered here.</p>
+<button id="loadMine" type="button" class="secondary">Load my requests</button>
+<div id="mine"></div>
+</section>
+<p class="notice"><strong>PAYPR — Pay at your own risk.</strong> Verify the recipient and expense or fundraiser before paying. Venmo and GoFundMe manage their own transactions, fees, eligibility and payment records. Dolenc does not confirm external payments.</p>
+</main>
+<script>
+'use strict';
+if (new URLSearchParams(location.search).has('emails')) history.replaceState(null,'',location.pathname+location.hash);
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search),f=$('f'),join=$('joinForm'),st=$('status'),out=$('result');
+const sb=window.supabase?.createClient?.('https://atxozpzesilcjwwglyvj.supabase.co','sb_publishable_QKzH7SMRP6E0H3tAZ-JeDA_TGy1mBT1');
+const venmoGuide='https://help.venmo.com/cs/articles/setting-up-a-group-vhel106';
+const tagPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+function status(message,error=false){st.className=error?'error':'';st.textContent=message;}
+function node(tag,text,props={}){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;Object.assign(el,props);return el;}
+function external(text,href){const a=node('a',text,{href,target:'_blank',rel:'noopener noreferrer',className:'btn'});return a;}
+function clearResult(){out.replaceChildren();out.hidden=false;}
+function normalizeFundraiser(input){
+  try{const u=new URL(input);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
+    const path=u.pathname.replace(/\/$/,'');
+    if(['gofundme.com','www.gofundme.com'].includes(u.hostname)&&/^\/f\/[A-Za-z0-9_-]+$/.test(path))return 'https://www.gofundme.com'+path;
+    if(u.hostname==='gofund.me'&&/^\/[A-Za-z0-9]+$/.test(path))return 'https://gofund.me'+path;
+  }catch{}return null;
+}
+async function call(body){
+  if(!sb)throw Error('Account service unavailable. Please refresh.');
+  const {data}=await sb.auth.getSession();if(!data.session)throw Error('Sign in first, then return here.');
+  const r=await fetch('/api/family-request',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},body:JSON.stringify(body)});
+  const j=await r.json();if(!r.ok)throw Error(j.error||'Request unavailable');return j;
+}
+const category=f.elements.category;
+if(['pet','illness','accident','funeral'].includes(params.get('category')))category.value=params.get('category');
+function updateCategory(){const funeral=category.value==='funeral';$('pageTitle').textContent=funeral?'Loss of Life — Funeral Assistance':'Private Friends & Family Assistance';$('categoryNote').hidden=!funeral;}
+category.addEventListener('change',updateCategory);updateCategory();
+function updateMethod(){
+  const method=f.elements.support_method.value,venmo=method==='venmo',gofundme=method==='gofundme';
+  $('venmoFields').hidden=!venmo;$('fundraiserFields').hidden=!gofundme;
+  for(const input of [f.elements.venmo_group_name,f.elements.shared_expenses_confirmed]){input.disabled=!venmo;input.required=venmo;}
+  f.elements.fundraiser_url.disabled=!gofundme;f.elements.fundraiser_url.required=gofundme;
+  $('goalLabel').textContent=venmo?'Total agreed shared expenses ($)':'Amount needed ($)';
+}
+for(const r of f.querySelectorAll('[name="support_method"]')){if(r.value===params.get('method'))r.checked=true;r.addEventListener('change',updateMethod);}updateMethod();
+function updateInvite(){const email=f.elements.access_mode.value==='email';$('emailList').hidden=!email;f.elements.emails.disabled=!email;f.elements.emails.required=email;}
+for(const r of f.querySelectorAll('[name="access_mode"]'))r.addEventListener('change',updateInvite);updateInvite();
+function supportBody(method,group,link,confirmed){
+  if(method==='venmo')return {support_method:'venmo',venmo_group_name:group.trim(),shared_expenses_confirmed:confirmed};
+  if(method==='gofundme'){const url=normalizeFundraiser(link.trim());if(!url)throw Error('Paste a valid GoFundMe fundraiser link, such as https://www.gofundme.com/f/your-fundraiser.');return {support_method:'gofundme',fundraiser_url:url};}
+  throw Error('Choose a support method.');
+}
+async function copyText(field,feedback){
+  let copied=false;try{await navigator.clipboard.writeText(field.value);copied=true;}catch{field.focus();field.select();try{field.setSelectionRange(0,field.value.length);copied=document.execCommand('copy');}catch{}}
+  feedback.textContent=copied?'Copied. Paste it into a text message or email.':'Text selected. Touch and hold to copy, or press Ctrl+C / Command+C.';
+}
+function renderInvitation(j,x){
+  clearResult();const tag='#dolenc-'+j.id,url=location.origin+'/family-help.html#'+j.id+'.'+j.code;
+  const field=node('textarea',undefined,{readOnly:true,rows:8,className:'copy',value:'Please open my private Dolenc request.\n\n'+url+'\n\nHashtag: '+tag+'\nAccess code: '+j.code+'\nSign in using your verified email address. Please keep this invitation private.'});field.setAttribute('aria-label','Ready-to-copy text message');
+  const linkField=node('textarea',undefined,{readOnly:true,rows:3,className:'copy',value:url});linkField.setAttribute('aria-label','Private invitation link');
+  const feedback=node('p','');feedback.setAttribute('role','status');
+  const copy=node('button','Copy text message',{type:'button'});copy.onclick=()=>copyText(field,feedback);
+  const copyLink=node('button','Copy private link',{type:'button',className:'secondary'});copyLink.onclick=()=>copyText(linkField,feedback);
+  out.append(node('h2','Your private invitation'),node('p','Hashtag: '+tag+'\nAccess code: '+j.code,{className:'preserve'}),node('p',x.access_mode==='email'?'Only your listed email addresses can use this invitation.':'Anyone with this invitation and a verified Dolenc account can open it. Do not post it publicly.'),field,copy,linkField,copyLink,feedback,node('p','Save the invitation now. The access code is shown only at creation.',{className:'muted'}));
+  if(x.support_method==='venmo')out.append(node('p','Next: create or open your named group in the Venmo app and invite participating relatives there.'),external('Venmo Groups instructions',venmoGuide));
+  else out.append(node('p','Your external fundraiser is linked. Helpers will be directed to GoFundMe.'),external('View GoFundMe fundraiser',x.fundraiser_url));
+}
+f.onsubmit=async e=>{
+  e.preventDefault();const b=$('createRequest');if(!f.reportValidity())return;b.disabled=true;
+  try{const x=Object.fromEntries(new FormData(f));const support=supportBody(x.support_method,x.venmo_group_name||'',x.fundraiser_url||'',f.elements.shared_expenses_confirmed.checked);
+    const j=await call({action:'create',category:x.category,title:x.title,description:x.description,goal_cents:Math.round(Number(x.goal)*100),access_mode:x.access_mode,emails:x.access_mode==='email'?(x.emails||'').split(/[,\n]+/).filter(v=>v.trim()):[],...support});
+    renderInvitation(j,{...x,...support});f.hidden=true;status('Request created. Copy your invitation and send it privately.');
+  }catch(err){status(err.message,true);}finally{b.disabled=false;}
+};
+join.onsubmit=e=>{e.preventDefault();const tag=$('inviteTag').value.trim().toLowerCase().replace(/^#?dolenc-/,'');const code=$('inviteCode').value.trim().toLowerCase();if(!tagPattern.test(tag)||!/^[a-f0-9]{32}$/.test(code)){status('Enter the full private hashtag and access code shared by the family.',true);return;}location.assign('/family-help.html#'+tag+'.'+code);};
+function renderSupport(j){
+  const heading=node('h2',j.title),description=node('p',j.description,{className:'preserve'});
+  const label=j.support_method==='venmo'?'Total agreed shared expenses: ':'Requested amount: ';
+  out.append(heading,description,node('p',label+'$'+(j.goal_cents/100).toFixed(2)));
+  if(j.support_method==='venmo'){
+    out.append(node('h3','Share Family Expenses — Venmo Groups'),node('p','Group name: '+j.venmo_group_name),node('p','Ask the organizer to invite you to this group in the Venmo app. Review your agreed share, then settle up in Venmo. Do not send voluntary donations through a personal Venmo group.'),external('Venmo Groups instructions',venmoGuide));
+  }else if(j.support_method==='gofundme'){
+    const url=normalizeFundraiser(j.fundraiser_url);
+    out.append(node('h3','Financial Assistance — GoFundMe'),node('p','Review the fundraiser and recipient on GoFundMe before contributing. Venmo may appear as a payment option on eligible US fundraisers. Dolenc does not verify the fundraiser or record payments.'));
+    if(url)out.append(external('Continue to GoFundMe',url));else out.append(node('p','The linked fundraiser is unavailable. Contact the organizer.'));
+  }else out.append(node('p','This older request does not have an external support option yet. Ask the organizer to update it in Manage my requests.'));
+}
+async function view(){out.hidden=true;$('retryView').hidden=true;status('Opening private invitation…');try{const [id,code]=location.hash.slice(1).split('.');const j=await call({action:'view',id,code});clearResult();renderSupport(j);status('');}catch(err){status(err.message,true);$('retryView').hidden=false;}}
+$('retryView').onclick=view;
+function addManagedRequest(j){
+  const box=node('div',undefined,{className:'managed'}),form=node('form');form.method='post';form.onsubmit=()=>false;
+  const sel=node('select');for(const [value,title] of [['','Choose a support option'],['venmo','Venmo Groups — agreed shared expenses'],['gofundme','GoFundMe — financial assistance']])sel.append(node('option',title,{value}));
+  sel.value=['venmo','gofundme'].includes(j.support_method)?j.support_method:'';sel.required=true;
+  const selectLabel=node('label','Support method',{className:'field'});selectLabel.append(sel);
+  const link=node('input',undefined,{type:'url',value:j.fundraiser_url||'',maxLength:2048,placeholder:'https://www.gofundme.com/f/…'}),linkLabel=node('label','GoFundMe fundraiser link',{className:'field'});linkLabel.append(link);
+  const group=node('input',undefined,{value:j.venmo_group_name||'',maxLength:80,minLength:3}),groupLabel=node('label','Venmo group name',{className:'field'});groupLabel.append(group);
+  const check=node('input',undefined,{type:'checkbox'}),checkLabel=node('label',undefined,{className:'choice'});checkLabel.append(check,node('span','These are actual shared expenses agreed upon by the participants, not a donation campaign.'));
+  const btn=node('button','Save support option',{type:'submit'}),feedback=node('p','');feedback.setAttribute('role','status');
+  function sync(){const venmo=sel.value==='venmo',gf=sel.value==='gofundme';groupLabel.hidden=checkLabel.hidden=!venmo;group.disabled=check.disabled=!venmo;group.required=check.required=venmo;linkLabel.hidden=!gf;link.disabled=!gf;link.required=gf;}
+  sel.onchange=sync;sync();
+  form.onsubmit=async ev=>{ev.preventDefault();if(!form.reportValidity())return;btn.disabled=true;try{await call({action:'update_support',id:j.id,...supportBody(sel.value,group.value,link.value,check.checked)});feedback.textContent='Saved. Your existing invitation still works.';feedback.className='success';}catch(err){feedback.textContent=err.message;feedback.className='error';}finally{btn.disabled=false;}};
+  form.append(selectLabel,groupLabel,checkLabel,linkLabel,btn,feedback);box.append(node('h3',j.title),node('p','Private hashtag: #dolenc-'+j.id,{className:'muted'}),form);$('mine').append(box);
+}
+async function loadMine(){const btn=$('loadMine');btn.disabled=true;$('mine').replaceChildren();status('Loading your requests…');try{const j=await call({action:'list'});if(!j.requests.length)$('mine').append(node('p','No private requests yet.'));else j.requests.forEach(addManagedRequest);status('');}catch(err){status(err.message,true);}finally{btn.disabled=false;}}
+$('loadMine').onclick=loadMine;
+$('createRequest').disabled=false;status('');
+if(location.hash||params.get('join')==='1'){
+  f.hidden=true;$('pageTitle').textContent='Open a Private Invitation';$('intro').textContent='Open the invitation shared by the family. Dolenc only reveals request details after checking the invitation and verified account.';
+  if(location.hash)view();else{join.hidden=false;$('joinRequest').disabled=false;}
+}else if(params.get('manage')==='1'){
+  f.hidden=true;$('pageTitle').textContent='Manage My Requests';$('intro').textContent='Update support options on your existing private invitations.';$('managePanel').hidden=false;loadMine();
+}
+window.addEventListener('hashchange',()=>{if(location.hash){f.hidden=true;join.hidden=true;$('managePanel').hidden=true;view();}});
+</script>
+</body>
+</html>

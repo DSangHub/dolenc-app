@@ -18,3 +18,7 @@ Example: $50 to the family → about $52.78 charged.
 ## Trust
 
 Pages that accept money may require a death notice, receipt, or police report number before payout.
+
+## Private Friends & Family support
+
+Dolenc stores invitation-protected requests, not external funds. Venmo Groups are for actual agreed shared expenses and are created/managed by the users in the Venmo app. GoFundMe uses validated external fundraiser links. No external payment tracking or direct Stripe Family Connect/checkout is provided. Existing requests are preserved and their owners can update their support option via `family-help.html?manage=1`. Existing sandbox-payment webhook records are preserved.
